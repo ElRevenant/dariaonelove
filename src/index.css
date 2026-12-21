@@ -1,0 +1,392 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-gothic: "UnifrakturMaguntia", "Cinzel", Georgia, serif;
+  --font-hand: "Bad Script", "Cormorant Garamond", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #050505;
+  --color-obsidian-soft: #0a0a0c;
+  --color-obsidian-panel: #0e0d10;
+  --color-gold: #c5a059;
+  --color-gold-dim: #7d6537;
+  --color-silver: #d4d4d8;
+  --color-silver-muted: #8b8a90;
+  --color-burgundy: #4a0e17;
+  --color-burgundy-bright: #751a28;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #050505;
+    color: #d4d4d8;
+    font-family: var(--font-serif);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    max-width: 100vw;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (pointer: fine) {
+    html,
+    body,
+    button,
+    a,
+    input,
+    label,
+    div,
+    svg {
+      cursor: none !important;
+    }
+  }
+}
+
+/* Aged black marble / parchment global ambient surface + aggressive neon leaks */
+.baroque-backdrop {
+  background-color: #050505;
+  background-image:
+    radial-gradient(ellipse 75% 55% at 50% 0%, rgba(255, 0, 255, 0.14), transparent 65%),
+    radial-gradient(ellipse 65% 50% at 88% 85%, rgba(0, 255, 0, 0.09), transparent 60%),
+    radial-gradient(ellipse 65% 60% at 12% 75%, rgba(255, 0, 0, 0.16), transparent 62%),
+    radial-gradient(ellipse 70% 45% at 50% 50%, rgba(74, 14, 23, 0.28), transparent 75%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.09'/%3E%3C/svg%3E");
+  background-attachment: fixed;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-gothic {
+  font-family: var(--font-gothic);
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+.font-chaos-comic {
+  font-family: "Comic Sans MS", "Comic Sans", cursive !important;
+}
+
+.font-chaos-impact {
+  font-family: Impact, "Arial Black", sans-serif !important;
+}
+
+/* 4-layer gold / acid chromatic text-shadow */
+.chaos-shadow {
+  text-shadow:
+    -2px 0 0 #ff00ff,
+    2px 0 0 #00ff00,
+    0 2px 3px #ff0000,
+    0 0 12px #c5a059;
+}
+
+.chaos-shadow-soft {
+  text-shadow:
+    -1px 0 0 rgba(255, 0, 255, 0.85),
+    1px 0 0 rgba(0, 255, 0, 0.78),
+    0 1px 2px rgba(255, 0, 0, 0.9),
+    0 0 8px rgba(197, 160, 89, 0.95);
+}
+
+.metallic-text {
+  background: linear-gradient(180deg, #f1ece2 0%, #c8c5bc 52%, #8e8980 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-text {
+  color: #e6c675;
+  text-shadow:
+    -2px 0 0 #ff00ff,
+    2px 0 0 #00ff00,
+    0 2px 0 #ff0000,
+    0 0 16px #c5a059;
+}
+
+/* Aggressive blinking & RGB-aberrated baroque cartouche */
+@keyframes baroqueBlink {
+  0%, 100% {
+    border-color: rgba(197, 160, 89, 0.95);
+    box-shadow:
+      -3px 0 10px rgba(255, 0, 255, 0.45),
+      3px 0 10px rgba(0, 255, 0, 0.35),
+      0 0 22px rgba(197, 160, 89, 0.55),
+      inset 0 0 18px rgba(255, 0, 0, 0.18);
+  }
+  48% {
+    border-color: #ff00ff;
+    box-shadow:
+      3px 0 14px rgba(0, 255, 0, 0.55),
+      -3px 0 14px rgba(255, 0, 0, 0.55),
+      0 0 28px rgba(255, 0, 255, 0.42),
+      inset 0 0 22px rgba(0, 255, 0, 0.14);
+  }
+  52% {
+    border-color: #00ff00;
+    box-shadow:
+      -4px 0 16px rgba(255, 0, 0, 0.65),
+      4px 0 16px rgba(255, 0, 255, 0.65),
+      0 0 22px rgba(0, 255, 0, 0.45);
+  }
+}
+
+.cartouche {
+  position: relative;
+  background: linear-gradient(180deg, rgba(16, 14, 18, 0.95) 0%, rgba(9, 7, 11, 0.97) 100%);
+  border: 2px solid rgba(197, 160, 89, 0.85);
+  animation: baroqueBlink 2.3s steps(2, end) infinite;
+}
+
+.cartouche-calm {
+  position: relative;
+  background: linear-gradient(180deg, rgba(16, 14, 18, 0.96) 0%, rgba(9, 7, 11, 0.98) 100%);
+  border: 1.5px solid rgba(197, 160, 89, 0.72);
+  box-shadow:
+    -2px 0 8px rgba(255, 0, 255, 0.25),
+    2px 0 8px rgba(0, 255, 0, 0.2),
+    0 12px 40px rgba(0, 0, 0, 0.85);
+}
+
+/* Dense flickering VHS scanlines + static overlay */
+@keyframes vhsFlicker {
+  0% { opacity: 0.17; transform: translateY(0px); }
+  20% { opacity: 0.24; transform: translateY(1px); }
+  40% { opacity: 0.13; transform: translateY(-1px); }
+  60% { opacity: 0.28; transform: translateY(0px); }
+  80% { opacity: 0.15; transform: translateY(1px); }
+  100% { opacity: 0.21; transform: translateY(0px); }
+}
+
+@keyframes vhsBar {
+  0% { transform: translateY(-10vh); }
+  100% { transform: translateY(110vh); }
+}
+
+.vhs-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.42) 0px,
+      rgba(0, 0, 0, 0.42) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23s)' opacity='0.4'/%3E%3C/svg%3E");
+  mix-blend-mode: screen;
+  animation: vhsFlicker 0.18s infinite;
+}
+
+.vhs-tracking-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 14px;
+  z-index: 91;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(255,0,255,0.22), rgba(0,255,0,0.18), rgba(255,0,0,0.22));
+  box-shadow: 0 0 18px rgba(255, 0, 255, 0.3);
+  animation: vhsBar 6.5s linear infinite;
+}
+
+/* Trembling sadistic baroque buttons */
+@keyframes buttonJitter {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(-1px, 1px) rotate(-0.8deg); }
+  50% { transform: translate(1px, -1px) rotate(0.7deg); }
+  75% { transform: translate(-1px, -0.5px) rotate(-0.5deg); }
+}
+
+.btn-cursed {
+  animation: buttonJitter 0.42s infinite;
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 120ms ease;
+}
+
+.btn-cursed:hover {
+  animation-duration: 0.16s;
+}
+
+/* Slow swaying floating legend cartouche */
+@keyframes legendSway {
+  0%, 100% { transform: rotate(-2.4deg) translate(0px, 0px); }
+  50% { transform: rotate(2.6deg) translate(-10px, -6px); }
+}
+
+.legend-sway {
+  animation: legendSway 5.6s ease-in-out infinite;
+}
+
+/* Cursed marquee scrolling banners */
+@keyframes marqueeScroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 18s linear infinite;
+}
+
+.marquee-track-fast {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 11s linear infinite reverse;
+}
+
+/* Classic blinking micro-alert */
+@keyframes blinkHard {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.25; }
+}
+
+.blink-hard {
+  animation: blinkHard 0.65s steps(1, end) infinite;
+}
+
+/* Rotating Gothic Cross cursor */
+@keyframes crossSpin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.gothic-cross-spin {
+  animation: crossSpin 2.6s linear infinite;
+}
+
+/* Golden Windows 95 beveled popup frame */
+.win95-gold {
+  background: linear-gradient(135deg, #2a210f 0%, #1a1409 45%, #30220f 100%);
+  border-top: 3px solid #f0d797;
+  border-left: 3px solid #f0d797;
+  border-right: 3px solid #6e521f;
+  border-bottom: 3px solid #6e521f;
+  box-shadow:
+    -3px 0 0 #ff00ff,
+    3px 0 0 #00ff00,
+    0 18px 46px rgba(0, 0, 0, 0.92);
+}
+
+.win95-title {
+  background: linear-gradient(90deg, #4a0e17 0%, #c5a059 50%, #4a0e17 100%);
+}
+
+.win95-btn {
+  background: linear-gradient(180deg, #e5c98b 0%, #b58d3f 100%);
+  color: #0d0805;
+  border-top: 2px solid #fff2cc;
+  border-left: 2px solid #fff2cc;
+  border-right: 2px solid #4d350f;
+  border-bottom: 2px solid #4d350f;
+}
+
+.win95-btn:active {
+  border-top: 2px solid #4d350f;
+  border-left: 2px solid #4d350f;
+  border-right: 2px solid #fff2cc;
+  border-bottom: 2px solid #fff2cc;
+}
+
+@keyframes shakeHard {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-8px, 3px); }
+  40% { transform: translate(8px, -4px); }
+  60% { transform: translate(-6px, -2px); }
+  80% { transform: translate(6px, 3px); }
+}
+
+.animate-shake-hard {
+  animation: shakeHard 0.28s linear;
+}
+
+/* Antique subtle paper noise overlay for the map plate */
+.plate-grain {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.24'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* Desaturated antique engraving filter for the original photo in Engraving mode */
+.engraving-photo {
+  filter: grayscale(100%) contrast(134%) brightness(0.76) sepia(16%);
+}
+
+/* Stealth Easter Egg seal filter — zero color bleed */
+.easter-watermark {
+  filter: grayscale(100%) saturate(0%) contrast(155%) sepia(18%) brightness(0.76);
+}
+
+/* Antique brass range slider */
+input[type="range"].baroque-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  background: linear-gradient(90deg, #ff00ff, #c5a059, #00ff00);
+}
+
+input[type="range"].baroque-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  transform: rotate(45deg);
+  background: #ff0000;
+  border: 2px solid #f0e2c0;
+  box-shadow: 0 0 10px #00ff00;
+}
+
+input[type="range"].baroque-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 0;
+  transform: rotate(45deg);
+  background: #ff0000;
+  border: 2px solid #f0e2c0;
+  box-shadow: 0 0 10px #00ff00;
+}
+
+/* Subtle metallic scrollbars */
+.baroque-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.baroque-scroll::-webkit-scrollbar-track {
+  background: rgba(5, 5, 5, 0.8);
+}
+
+.baroque-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #c5a059, #ff00ff, #4a0e17);
+}
+
+@keyframes baroqueFade {
+  from { opacity: 0; transform: translateY(4px) rotate(-1deg); }
+  to { opacity: 1; transform: translateY(0) rotate(0deg); }
+}
+
+.animate-baroque-fade {
+  animation: baroqueFade 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cartouche,
+  .vhs-overlay,
+  .vhs-tracking-bar,
+  .btn-cursed,
+  .legend-sway,
+  .marquee-track,
+  .marquee-track-fast,
+  .blink-hard,
+  .gothic-cross-spin {
+    animation: none;
+  }
+}
